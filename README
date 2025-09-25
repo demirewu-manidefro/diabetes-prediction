@@ -1,0 +1,88 @@
+# 🩺 Diabetes Prediction using Regression & Classification
+
+## 📌 Project Overview
+This project analyzes the relationship between multiple health-related factors and the prevalence of **Type II Diabetes (adult-onset diabetes)** in African Americans in central Virginia.  
+The dataset includes 19 variables from **403 subjects**, focusing on obesity, hypertension, and cardiovascular risk factors.  
+
+The primary target variable is:
+
+- **`glyhb` (Glycosylated Hemoglobin)** → indicator of blood sugar control.
+
+---
+
+## 📂 Dataset Description
+- **Subjects**: 403  
+- **Variables**: 19  
+
+### Features:
+- `chol` → Cholesterol  
+- `stab.glu` → Stabilized Glucose  
+- `hdl` → High-Density Lipoprotein Cholesterol  
+- `ratio` → Cholesterol/HDL Ratio  
+- `age`, `gender`  
+- `height`, `weight`  
+- `frame`  
+- `bp.1d` → First diastolic blood pressure  
+- `bp.1s` → First systolic blood pressure  
+- `bp.2d` → Second diastolic blood pressure  
+- `bp.2s` → Second systolic blood pressure  
+- `waist`  
+- `hip` → Hybrid insulin peptides  
+- `time.ppn` → Postprandial time when labs were drawn  
+
+---
+
+## ⚙️ Data Preprocessing
+- **Feature Removal**:
+  - Dropped `id` (identifier, not predictive).
+  - Dropped `bp.2d` and `bp.2s` (too many missing values).  
+- **Data Transformation**:
+  - Converted categorical variables (`frame`, `location`, `gender`) → numeric.  
+- **Missing Values**:
+  - Imputed small amounts of missing data with column means.  
+
+---
+
+## 📊 Regression Analysis
+| Model                  | Accuracy |
+|-------------------------|----------|
+| Linear Regression       | 81%      |
+| Ridge Regression        | 81%      |
+| Lasso Regression        | **83%** |
+| ElasticNet Regression   | **83%** |
+| Random Forest Regressor | 71%      |
+| K-Neighbors Regressor   | 65%      |
+| Support Vector Regressor| 42%      |
+
+✅ **Best Models** → Lasso & ElasticNet Regression (83%)  
+- Captures linear relationships effectively.  
+- Handles sparsity & regularization well.  
+
+---
+
+## 🤖 Classification Analysis
+| Model                   | Accuracy |
+|--------------------------|----------|
+| Logistic Regression      | **92.6%** |
+| Random Forest Classifier | 91.4%    |
+| K-Neighbors Classifier   | 88.9%    |
+
+✅ **Best Model** → Logistic Regression (92.6%)  
+- Strong predictor of diabetes presence based on features.  
+- Random Forest Classifier also performed competitively.  
+
+---
+
+## 🔑 Key Insights
+- **Waist/Hip ratio** and **obesity** are strong predictors of diabetes and cardiovascular disease.  
+- **Logistic Regression** is the most effective classification model.  
+- **Lasso & ElasticNet Regression** yield the best regression performance.  
+- Support Vector Regression performed poorly without extensive tuning.  
+
+---
+
+## 🚀 How to Run the Project
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/your-username/diabetes-prediction.git
+cd diabetes-prediction
